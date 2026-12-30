@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASHRAFCOM Group Websites</title>
+<style>:root{--brand:#0b5fa5}body{margin:0;font-family:Arial,sans-serif;background:#f6f9fc;color:#14202b}header{background:var(--brand);color:#fff;padding:18px 6%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.hero{padding:70px 6%;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:0 6% 50px}.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}footer{text-align:center;padding:24px;background:#fff}</style></head>
+<body><header><strong id="brandName"></strong><label>Company <select id="brandSelect"></select></label></header>
+<section class="hero"><h1 id="tagline"></h1><p id="about"></p></section>
+<section class="grid" id="services"></section><footer id="contact"></footer>
+<script>
+const BRANDS={ashrafcom:{name:'ASHRAFCOM Group',color:'#0b5fa5',tagline:'Building trusted businesses across Oman',about:'Technology, security and smart solutions.',services:['Corporate Websites','IT Solutions','Security Systems','Smart Solutions'],contact:'Muscat, Oman'},rawabi:{name:'Rawabi Systems',color:'#0a7a5c',tagline:'Smart systems, professionally installed',about:'CCTV, networking, access control and smart home.',services:['CCTV','Networking','Access Control','Smart Home'],contact:'Muscat, Oman'}};
+const select=document.getElementById('brandSelect');
+Object.entries(BRANDS).forEach(([k,b])=>{let o=document.createElement('option');o.value=k;o.textContent=b.name;select.appendChild(o)});
+function render(k){const b=BRANDS[k];document.documentElement.style.setProperty('--brand',b.color);brandName.textContent=b.name;document.title=b.name;tagline.textContent=b.tagline;about.textContent=b.about;services.innerHTML=b.services.map(s=>`<article class="card"><h3>${s}</h3><p>Professional delivery and support.</p></article>`).join('');contact.textContent='Contact: '+b.contact}
+select.onchange=e=>render(e.target.value);render('ashrafcom');
+</script></body></html>
