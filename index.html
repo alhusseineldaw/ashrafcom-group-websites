@@ -1,15 +1,118 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASHRAFCOM Group Websites</title>
-<style>:root{--brand:#0b5fa5}body{margin:0;font-family:Arial,sans-serif;background:#f6f9fc;color:#14202b}header{background:var(--brand);color:#fff;padding:18px 6%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.hero{padding:70px 6%;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:0 6% 50px}.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}footer{text-align:center;padding:24px;background:#fff}</style></head>
-<body><header><strong id="brandName"></strong><label>Company <select id="brandSelect"></select></label></header>
-<section class="hero"><h1 id="tagline"></h1><p id="about"></p></section>
-<section class="grid" id="services"></section><footer id="contact"></footer>
+<meta name="description" content="ASHRAFCOM Group company websites: security systems, smart homes, networking, POS and Odoo solutions in Oman. One platform, multiple brands.">
+<meta property="og:title" content="ASHRAFCOM Group">
+<meta property="og:description" content="Group websites and services in Muscat, Oman.">
+<style>
+:root{--brand:#0b5fa5;--ink:#16202b;--muted:#5d6d7d;--bg:#f5f8fb;--card:#fff;--line:#dfe8f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;transition:background .3s}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}#brandName{font-size:1.2rem;color:var(--brand)}
+select,input,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.hero{background:linear-gradient(135deg,var(--brand),#102a43);color:#fff;padding:58px 0;transition:background .3s}.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 12px;line-height:1.12}.hero p{max-width:700px;opacity:.94;font-size:1.08rem}
+.btn{display:inline-block;background:#fff;color:var(--brand);font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px}.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:15px;border-radius:14px}.stat b{display:block;font-size:1.6rem}
+section{padding:48px 0}h2{color:var(--brand);font-size:clamp(1.5rem,3vw,2rem);margin:0 0 8px}.sub{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px;margin-top:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(22,32,43,.05)}
+.tag{display:inline-block;background:color-mix(in srgb,var(--brand) 12%,white);color:var(--brand);font-weight:750;font-size:.8rem;padding:2px 10px;border-radius:999px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.controls input{flex:1;min-width:200px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+label{display:block;font-weight:650;margin:11px 0 5px}label input,label select,label textarea{width:100%}
+.result{background:color-mix(in srgb,var(--brand) 10%,white);border-radius:12px;padding:16px;margin-top:14px;font-weight:650}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}summary{font-weight:750;cursor:pointer}
+footer{background:#102a43;color:#cfe0ef;padding:32px 0}.small{color:var(--muted);font-size:.92rem}:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><strong id="brandName">ASHRAFCOM Group</strong>
+<label style="margin:0">Company website <select id="brandSelect" aria-label="Choose company website"></select></label></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1 id="tagline"></h1><p id="intro"></p><a class="btn" href="#contact">Request a consultation</a>
+<div class="stats" id="stats"></div></div></div>
+<section><div class="wrap"><h2>Services</h2><p class="sub" id="servicesSub"></p><div class="grid" id="services"></div></div></section>
+<section style="background:#fff"><div class="wrap"><h2>Group portfolio</h2><p class="sub">Delivered projects across the group. Search by name, service or city.</p>
+<div class="controls"><input type="search" id="search" placeholder="Search projects…" aria-label="Search projects">
+<select id="cityFilter" aria-label="City"><option value="">All cities</option></select></div>
+<p class="small" id="count" role="status"></p><div class="grid" id="portfolio"></div></div></section>
+<section><div class="wrap"><h2>Project estimator</h2><p class="sub">A quick starting estimate in OMR. Final quotation follows a site survey.</p><div class="two">
+<form class="card" id="estimateForm"><label>Project type <select id="pType"><option value="450">CCTV system</option><option value="900">Smart villa</option><option value="350">Networking</option><option value="600">POS + Odoo</option><option value="500">Company website</option></select></label>
+<label>Size / points <input type="number" id="pSize" min="1" max="200" value="8"></label>
+<label>Support plan <select id="pSupport"><option value="0">None</option><option value="60">1 year</option><option value="150">3 years</option></select></label>
+<button class="btn" style="background:var(--brand);color:#fff" type="submit">Calculate</button></form>
+<div class="card"><h3>Estimate</h3><div class="result" id="estimateOut">Choose options and calculate.</div><p class="small">Includes equipment, installation, configuration, training and 5% VAT.</p></div></div></div></section>
+<section style="background:#fff"><div class="wrap"><h2>Questions</h2>
+<details><summary>Which company should I contact?</summary><p>Use the company switcher above — each brand page shows its own services, and the contact form routes your request.</p></details>
+<details><summary>Do you cover all of Oman?</summary><p>Yes. Projects are delivered in Muscat, Rustaq and other governorates.</p></details>
+<details><summary>Is training included?</summary><p>Yes, handover training for your team is included in every project.</p></details></div></section>
+<section id="contact"><div class="wrap"><h2>Contact <span id="contactBrand"></span></h2>
+<form class="card" id="contactForm" novalidate><div class="two"><div>
+<label>Your name <input id="cName" autocomplete="name" required></label>
+<label>Phone <input id="cPhone" inputmode="tel" placeholder="+968 …" required></label></div><div>
+<label>Service <select id="cService"></select></label>
+<label>Message <textarea id="cMsg" rows="3"></textarea></label></div></div>
+<button class="btn" style="background:var(--brand);color:#fff" type="submit">Prepare request</button>
+<p id="contactOut" role="status"></p></form></div></section>
+</main>
+<footer><div class="wrap"><strong id="footBrand"></strong> · Muscat, Oman<br>
+<span>Group platform by Alhussein Eldaw · <a href="https://github.com/alhusseineldaw" style="color:#fff">github.com/alhusseineldaw</a></span></div></footer>
 <script>
-const BRANDS={ashrafcom:{name:'ASHRAFCOM Group',color:'#0b5fa5',tagline:'Building trusted businesses across Oman',about:'Technology, security and smart solutions.',services:['Corporate Websites','IT Solutions','Security Systems','Smart Solutions'],contact:'Muscat, Oman'},rawabi:{name:'Rawabi Systems',color:'#0a7a5c',tagline:'Smart systems, professionally installed',about:'CCTV, networking, access control and smart home.',services:['CCTV','Networking','Access Control','Smart Home'],contact:'Muscat, Oman'}};
-const select=document.getElementById('brandSelect');
-Object.entries(BRANDS).forEach(([k,b])=>{let o=document.createElement('option');o.value=k;o.textContent=b.name;select.appendChild(o)});
-function render(k){const b=BRANDS[k];document.documentElement.style.setProperty('--brand',b.color);brandName.textContent=b.name;document.title=b.name;tagline.textContent=b.tagline;about.textContent=b.about;services.innerHTML=b.services.map(s=>`<article class="card"><h3>${s}</h3><p>Professional delivery and support.</p></article>`).join('');contact.textContent='Contact: '+b.contact}
-select.onchange=e=>render(e.target.value);render('ashrafcom');
-</script></body></html>
+const BRANDS={
+ashrafcom:{name:'ASHRAFCOM Group',color:'#0b5fa5',tagline:'One group. Complete technology solutions for Oman.',
+intro:'ASHRAFCOM Group brings together security, smart systems, networking and business software companies under one platform.',
+stats:[['9','live projects'],['4','specialist brands'],['16+','cameras per system'],['24/7','remote monitoring']],
+services:[['Security Systems','CCTV, ColorVu, access control and intercoms.'],['Smart Buildings','Villa automation, lighting, AC and gate control.'],['Business Software','POS, Odoo ERP, inventory and accounting.'],['Networking','Cabling, Wi-Fi, switching and remote access.']]},
+rawabi:{name:'Rawabi Systems',color:'#0a7a5c',tagline:'Security & smart systems, professionally installed.',
+intro:'Rawabi Systems designs, installs and supports CCTV, smart homes and networking for homes and businesses.',
+stats:[['16','camera NVR systems'],['24/7','phone viewing'],['5%','VAT shown clearly'],['1','team, start to finish']],
+services:[['CCTV & ColorVu','Full-colour night vision and motion alerts.'],['Smart Villa','Scenes for lighting, AC, curtains and gate.'],['Networking','Structured cabling and Wi-Fi 6.'],['Maintenance','Health checks and support contracts.']]},
+sadeem:{name:'Sadeem Solutions',color:'#7c3aed',tagline:'Odoo and POS that fit how your business works.',
+intro:'Sadeem customises Odoo approvals, POS workflows, inventory and reporting for Omani businesses.',
+stats:[['5%','VAT ready'],['4','approval levels'],['100%','Arabic/English'],['1','integrated system']],
+services:[['Odoo Customisation','Approvals, workflows and custom fields.'],['POS Setup','Terminals, printers, barcodes and shifts.'],['Inventory','Stock, purchasing and low-stock alerts.'],['Training','Team training and go-live support.']]},
+media:{name:'ASHRAFCOM Media',color:'#c2410c',tagline:'Websites and digital presence for the group.',
+intro:'Company websites, product pages and digital campaigns that present each brand professionally.',
+stats:[['4','brand websites'],['100%','responsive'],['SEO','ready'],['AR/EN','bilingual']],
+services:[['Company Websites','Fast, responsive multi-brand websites.'],['Product Pages','Catalogues with search and filters.'],['SEO','Metadata and structured data.'],['Care Plans','Updates, backups and monitoring.']]}}
+const PROJECTS=[
+{name:'Lahib Al Sakhr 16-Camera CCTV',city:'Muscat',service:'CCTV',desc:'16 channels, PoE, motion alerts, remote viewing.'},
+{name:'Rustaq ColorVu Installation',city:'Rustaq',service:'CCTV',desc:'Full-colour night vision for a family home.'},
+{name:'Muscat Smart Villa',city:'Muscat',service:'Smart Home',desc:'Lighting, AC, curtains, gate and scenes.'},
+{name:'Rawabi Showroom Website',city:'Muscat',service:'Websites',desc:'Product catalogue, quote calculator, contact.'},
+{name:'Multi-Vendor Marketplace',city:'Muscat',service:'Software',desc:'Vendor stores, commissions and payouts.'},
+{name:'Sadeem Odoo Approvals',city:'Muscat',service:'Odoo',desc:'Amount-based approval routing and KPIs.'},
+{name:'Retail POS Customisation',city:'Muscat',service:'POS',desc:'Promotions, loyalty, shifts and Z-reports.'},
+{name:'AR/VR Game Power',city:'Online',service:'Games',desc:'Levels, combos, power-ups, WebXR-ready.'}];
+const $=id=>document.getElementById(id),select=$('brandSelect');
+Object.entries(BRANDS).forEach(([k,b])=>{const o=document.createElement('option');o.value=k;o.textContent=b.name;select.appendChild(o)});
+[...new Set(PROJECTS.map(p=>p.city))].forEach(city=>{const o=document.createElement('option');o.value=o.textContent=city;$('cityFilter').appendChild(o)});
+function renderBrand(k){const b=BRANDS[k];document.documentElement.style.setProperty('--brand',b.color);
+document.title=b.name;$('brandName').textContent=b.name;$('tagline').textContent=b.tagline;$('intro').textContent=b.intro;
+$('contactBrand').textContent=b.name;$('footBrand').textContent=b.name;
+$('servicesSub').textContent='What '+b.name+' delivers, end to end.';
+$('stats').innerHTML=b.stats.map(s=>'<div class="stat"><b>'+s[0]+'</b>'+s[1]+'</div>').join('');
+$('services').innerHTML=b.services.map(s=>'<article class="card"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('');
+$('cService').innerHTML=b.services.map(s=>'<option>'+s[0]+'</option>').join('');
+try{localStorage.setItem('ashrafcomBrand',k)}catch(e){}}
+function renderPortfolio(){const q=$('search').value.toLowerCase(),city=$('cityFilter').value;
+const list=PROJECTS.filter(p=>(!city||p.city===city)&&(p.name+' '+p.service+' '+p.city+' '+p.desc).toLowerCase().includes(q));
+$('portfolio').innerHTML=list.map(p=>'<article class="card"><span class="tag">'+p.service+' · '+p.city+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p></article>').join('')||'<p>No projects match.</p>';
+$('count').textContent=list.length+' project(s) shown'}
+select.onchange=e=>renderBrand(e.target.value);
+['search','cityFilter'].forEach(id=>$(id).addEventListener('input',renderPortfolio));
+$('estimateForm').addEventListener('submit',e=>{e.preventDefault();
+const base=+$('pType').value,size=+$('pSize').value,support=+$('pSupport').value;
+const equipment=base+size*18,install=equipment*0.2,sub=equipment+install+support,vat=sub*0.05;
+const m=n=>n.toFixed(3)+' OMR';
+$('estimateOut').innerHTML='Equipment '+m(equipment)+'<br>Installation '+m(install)+'<br>Support '+m(support)+'<hr>Subtotal '+m(sub)+' · VAT '+m(vat)+'<br><strong>Total '+m(sub+vat)+'</strong>'});
+$('contactForm').addEventListener('submit',e=>{e.preventDefault();
+const n=$('cName').value.trim(),p=$('cPhone').value.trim();
+$('contactOut').textContent=(!n||p.replace(/\D/g,'').length<8)?'Please enter your name and a valid phone number.':'Thank you '+n+'. Your '+$('cService').value+' request for '+BRANDS[select.value].name+' is ready — we will call '+p+'.'});
+const saved=(()=>{try{return localStorage.getItem('ashrafcomBrand')}catch(e){return null}})();
+select.value=BRANDS[saved]?saved:'ashrafcom';renderBrand(select.value);renderPortfolio();
+</script>
+</body>
+</html>
